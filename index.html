@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Escola Municipal Esperança</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1> Escola Municipal Esperança</h1>
+<p>Sistema de Classificação de Risco de Evasão Escolar</p>
+
+<button class="btn btn-verde" onclick="mostrarLista()">📋 Lista de Alunos</button>
+<button class="btn btn-verde" onclick="mostrarTela('tela-cadastro')">➕ Novo Aluno</button>
+<button class="btn btn-roxo"  onclick="mostrarTela('tela-fluxograma')">📊 Fluxograma</button>
+
+<hr>
+
+<div id="tela-lista" class="tela">
+    <h2>Alunos Cadastrados</h2>
+    <p><small>Os dados vêm do arquivo <b>dados.js</b> gerado pelo <b>gerar_dados.py</b>.
+    Sempre que editar a planilha, rode o Python novamente e recarregue a página.</small></p>
+
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Nome</th>
+            <th>Nível de Risco</th>
+            <th>Ações</th>
+        </tr>
+        <tbody id="corpo-tabela">
+          
+        </tbody>
+    </table>
+</div>
+
+<div id="tela-cadastro" class="tela">
+    <h2>➕ Cadastrar Novo Aluno</h2>
+    <p><small>O aluno fica visível enquanto a página estiver aberta.
+    Para salvar permanentemente, adicione na planilha e rode o Python.</small></p>
+
+    <div class="formulario">
+        <label>Nome do aluno:</label>
+        <input type="text" id="form-nome">
+
+        <label>Frequência (%):</label>
+        <input type="number" id="form-frequencia" min="0" max="100" step="1.0">
+
+        <label>Média (0 a 10):</label>
+        <input type="number" id="form-media" min="0" max="10" step="1.0">
+
+        <label>Ocorrências disciplinares:</label>
+        <input type="number" id="form-ocorrencias" min="0" value="0">
+
+        <div class="linha-check">
+            <input type="checkbox" id="form-baixa_renda">
+            <label for="form-baixa_renda" style="margin:0; font-weight:normal">Família de baixa renda</label>
+        </div>
+
+        <div class="linha-check">
+            <input type="checkbox" id="form-trabalha">
+            <label for="form-trabalha" style="margin:0; font-weight:normal">Aluno trabalha</label>
+        </div>
+
+        <br>
+        <button class="btn btn-verde" onclick="cadastrarAluno()">Cadastrar Aluno</button>
+        <button class="btn btn-cinza" onclick="mostrarLista()">Cancelar</button>
+    </div>
+</div>
+
+<div id="tela-detalhe" class="tela">
+    <div id="detalhe-conteudo">
+    
+    </div>
+    <br>
+    <button class="btn btn-cinza" onclick="mostrarLista()">← Voltar para a lista</button>
+</div>
+
+<div id="tela-fluxograma" class="tela">
+    <h2>📊 Fluxograma do Algoritmo</h2>
+    <p>Cada losango representa um <b>if</b> do código. As setas mostram o caminho percorrido.</p>
+
+    <div style="overflow-x:auto">
+      <svg viewBox="0 0 780 980" xmlns="http://www.w3.org/2000/svg"
+           style="width:100%; max-width:780px; display:block; margin:0 auto;
+                  font-family:Arial,sans-serif; font-size:13px">
+
+        <defs>
+          <marker id="seta"   markerWidth="9" markerHeight="6" refX="9" refY="3" orient="auto"><polygon points="0 0, 9 3, 0 6" fill="#555"/></marker>
+          <marker id="seta-v" markerWidth="9" markerHeight="6" refX="9" refY="3" orient="auto"><polygon points="0 0, 9 3, 0 6" fill="#e74c3c"/></marker>
+          <marker id="seta-a" markerWidth="9" markerHeight="6" refX="9" refY="3" orient="auto"><polygon points="0 0, 9 3, 0 6" fill="#d4a017"/></marker>
+          <marker id="seta-g" markerWidth="9" markerHeight="6" refX="9" refY="3" orient="auto"><polygon points="0 0, 9 3, 0 6" fill="#27ae60"/></marker>
+        </defs>
+
+        <!-- INÍCIO -->
+        <ellipse cx="390" cy="35" rx="70" ry="22" fill="#333"/>
+        <text x="390" y="40" text-anchor="middle" fill="white" font-weight="bold">INÍCIO</text>
+        <line x1="390" y1="57" x2="390" y2="83" stroke="#555" stroke-width="1.5" marker-end="url(#seta)"/>
+
+        <!-- DECISÃO 1 -->
+        <polygon points="390,88 530,128 390,168 250,128" fill="#d6eaf8" stroke="#2980b9" stroke-width="1.5"/>
+        <text x="390" y="122" text-anchor="middle" fill="#1a252f">frequencia</text>
+        <text x="390" y="140" text-anchor="middle" fill="#1a252f">&lt; 60 ?</text>
+        <line x1="530" y1="128" x2="630" y2="128" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#seta-v)"/>
+        <text x="577" y="120" text-anchor="middle" fill="#e74c3c" font-weight="bold">SIM</text>
+        <rect x="630" y="108" width="130" height="40" rx="6" fill="#fadbd8" stroke="#e74c3c" stroke-width="1.5"/>
+        <text x="695" y="123" text-anchor="middle" fill="#922b21" font-weight="bold">🔴 VERMELHO</text>
+        <text x="695" y="139" text-anchor="middle" fill="#922b21" font-size="11">freq. crítica</text>
+        <line x1="390" y1="168" x2="390" y2="196" stroke="#555" stroke-width="1.5" marker-end="url(#seta)"/>
+        <text x="378" y="186" text-anchor="end" fill="#555">NÃO</text>
+
+        <!-- DECISÃO 2 -->
+        <polygon points="390,200 545,245 390,290 235,245" fill="#d6eaf8" stroke="#2980b9" stroke-width="1.5"/>
+        <text x="390" y="233" text-anchor="middle" fill="#1a252f">media &lt; 5 &&</text>
+        <text x="390" y="251" text-anchor="middle" fill="#1a252f">(baixa_renda || trabalha) ?</text>
+        <line x1="545" y1="245" x2="630" y2="245" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#seta-v)"/>
+        <text x="585" y="237" text-anchor="middle" fill="#e74c3c" font-weight="bold">SIM</text>
+        <rect x="630" y="225" width="130" height="40" rx="6" fill="#fadbd8" stroke="#e74c3c" stroke-width="1.5"/>
+        <text x="695" y="240" text-anchor="middle" fill="#922b21" font-weight="bold">🔴 VERMELHO</text>
+        <text x="695" y="256" text-anchor="middle" fill="#922b21" font-size="11">média baixa + vuln.</text>
+        <line x1="390" y1="290" x2="390" y2="318" stroke="#555" stroke-width="1.5" marker-end="url(#seta)"/>
+        <text x="378" y="308" text-anchor="end" fill="#555">NÃO</text>
+
+        <!-- DECISÃO 3 -->
+        <polygon points="390,322 548,365 390,408 232,365" fill="#d6eaf8" stroke="#2980b9" stroke-width="1.5"/>
+        <text x="390" y="353" text-anchor="middle" fill="#1a252f">ocorrencias &gt;= 3 &&</text>
+        <text x="390" y="371" text-anchor="middle" fill="#1a252f">frequencia &lt; 75 ?</text>
+        <line x1="548" y1="365" x2="630" y2="365" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#seta-v)"/>
+        <text x="587" y="357" text-anchor="middle" fill="#e74c3c" font-weight="bold">SIM</text>
+        <rect x="630" y="345" width="130" height="40" rx="6" fill="#fadbd8" stroke="#e74c3c" stroke-width="1.5"/>
+        <text x="695" y="360" text-anchor="middle" fill="#922b21" font-weight="bold">🔴 VERMELHO</text>
+        <text x="695" y="376" text-anchor="middle" fill="#922b21" font-size="11">ocorr. + baixa freq.</text>
+        <line x1="390" y1="408" x2="390" y2="436" stroke="#555" stroke-width="1.5" marker-end="url(#seta)"/>
+        <text x="378" y="426" text-anchor="end" fill="#555">NÃO</text>
+
+        <!-- DECISÃO 4 -->
+        <polygon points="390,440 525,478 390,516 255,478" fill="#fef9e7" stroke="#d4ac0d" stroke-width="1.5"/>
+        <text x="390" y="472" text-anchor="middle" fill="#4d3b00">frequencia</text>
+        <text x="390" y="490" text-anchor="middle" fill="#4d3b00">&lt; 75 ?</text>
+        <line x1="255" y1="478" x2="170" y2="478" stroke="#d4a017" stroke-width="1.5" marker-end="url(#seta-a)"/>
+        <text x="215" y="470" text-anchor="middle" fill="#d4a017" font-weight="bold">SIM</text>
+        <rect x="20" y="458" width="150" height="40" rx="6" fill="#fef9c3" stroke="#d4ac0d" stroke-width="1.5"/>
+        <text x="95" y="473" text-anchor="middle" fill="#7d6608" font-weight="bold">🟡 AMARELO</text>
+        <text x="95" y="489" text-anchor="middle" fill="#7d6608" font-size="11">freq. de atenção</text>
+        <line x1="390" y1="516" x2="390" y2="544" stroke="#555" stroke-width="1.5" marker-end="url(#seta)"/>
+        <text x="378" y="534" text-anchor="end" fill="#555">NÃO</text>
+
+        <!-- DECISÃO 5 -->
+        <polygon points="390,548 510,583 390,618 270,583" fill="#fef9e7" stroke="#d4ac0d" stroke-width="1.5"/>
+        <text x="390" y="577" text-anchor="middle" fill="#4d3b00">media</text>
+        <text x="390" y="595" text-anchor="middle" fill="#4d3b00">&lt; 6 ?</text>
+        <line x1="270" y1="583" x2="170" y2="583" stroke="#d4a017" stroke-width="1.5" marker-end="url(#seta-a)"/>
+        <text x="218" y="575" text-anchor="middle" fill="#d4a017" font-weight="bold">SIM</text>
+        <rect x="20" y="563" width="150" height="40" rx="6" fill="#fef9c3" stroke="#d4ac0d" stroke-width="1.5"/>
+        <text x="95" y="578" text-anchor="middle" fill="#7d6608" font-weight="bold">🟡 AMARELO</text>
+        <text x="95" y="594" text-anchor="middle" fill="#7d6608" font-size="11">média baixa</text>
+        <line x1="390" y1="618" x2="390" y2="646" stroke="#555" stroke-width="1.5" marker-end="url(#seta)"/>
+        <text x="378" y="636" text-anchor="end" fill="#555">NÃO</text>
+
+        <!-- DECISÃO 6 -->
+        <polygon points="390,650 558,695 390,740 222,695" fill="#fef9e7" stroke="#d4ac0d" stroke-width="1.5"/>
+        <text x="390" y="680" text-anchor="middle" fill="#4d3b00">ocorrencias &gt;= 1 &&</text>
+        <text x="390" y="698" text-anchor="middle" fill="#4d3b00">(baixa_renda || trabalha) ?</text>
+        <line x1="222" y1="695" x2="170" y2="695" stroke="#d4a017" stroke-width="1.5" marker-end="url(#seta-a)"/>
+        <text x="194" y="687" text-anchor="middle" fill="#d4a017" font-weight="bold">SIM</text>
+        <rect x="20" y="675" width="150" height="40" rx="6" fill="#fef9c3" stroke="#d4ac0d" stroke-width="1.5"/>
+        <text x="95" y="690" text-anchor="middle" fill="#7d6608" font-weight="bold">🟡 AMARELO</text>
+        <text x="95" y="706" text-anchor="middle" fill="#7d6608" font-size="11">ocorr. + vulnerab.</text>
+        <line x1="390" y1="740" x2="390" y2="768" stroke="#555" stroke-width="1.5" marker-end="url(#seta)"/>
+        <text x="378" y="758" text-anchor="end" fill="#555">NÃO</text>
+
+       
+        <polygon points="390,772 530,808 390,844 250,808" fill="#fef9e7" stroke="#d4ac0d" stroke-width="1.5"/>
+        <text x="390" y="802" text-anchor="middle" fill="#4d3b00">baixa_renda &&</text>
+        <text x="390" y="820" text-anchor="middle" fill="#4d3b00">trabalha ?</text>
+        <line x1="250" y1="808" x2="170" y2="808" stroke="#d4a017" stroke-width="1.5" marker-end="url(#seta-a)"/>
+        <text x="208" y="800" text-anchor="middle" fill="#d4a017" font-weight="bold">SIM</text>
+        <rect x="20" y="788" width="150" height="40" rx="6" fill="#fef9c3" stroke="#d4ac0d" stroke-width="1.5"/>
+        <text x="95" y="803" text-anchor="middle" fill="#7d6608" font-weight="bold">🟡 AMARELO</text>
+        <text x="95" y="819" text-anchor="middle" fill="#7d6608" font-size="11">dupla vulnerab.</text>
+        <line x1="390" y1="844" x2="390" y2="872" stroke="#555" stroke-width="1.5" marker-end="url(#seta)"/>
+        <text x="378" y="862" text-anchor="end" fill="#555">NÃO</text>
+
+
+        <rect x="310" y="876" width="160" height="44" rx="6" fill="#d5f5e3" stroke="#27ae60" stroke-width="1.5"/>
+        <text x="390" y="893" text-anchor="middle" fill="#1e8449" font-weight="bold">🟢 VERDE</text>
+        <text x="390" y="910" text-anchor="middle" fill="#1e8449" font-size="11">situação regular</text>
+
+
+        <line x1="760" y1="128" x2="760" y2="365" stroke="#e74c3c" stroke-width="1" stroke-dasharray="5,4"/>
+        <text x="765" y="250" fill="#e74c3c" font-size="11" transform="rotate(90,765,250)">return "VERMELHO"</text>
+        <line x1="20" y1="478" x2="20" y2="808" stroke="#d4ac0d" stroke-width="1" stroke-dasharray="5,4"/>
+        <text x="15" y="650" fill="#d4a017" font-size="11" transform="rotate(-90,15,650)">return "AMARELO"</text>
+      </svg>
+    </div>
+
+    <br>
+    <button class="btn btn-cinza" onclick="mostrarLista()">← Voltar para a lista</button>
+</div>
+
+<script src="dados.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    margin: 30px;
+    color: #333;
+}
+
+h1 {
+    color: #333;
+}
+
+p {
+    color: #555;
+}
+
+.btn {
+    padding: 10px 18px;
+    font-size: 15px;
+    text-decoration: none;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    margin-right: 8px;
+}
+
+.btn-verde  { background-color: #2ecc71; color: white; }
+.btn-roxo   { background-color: #8e44ad; color: white; }
+.btn-azul   { background-color: #3498db; color: white; font-size: 13px; padding: 5px 12px; }
+.btn-vermelho { background-color: #e74c3c; color: white; font-size: 13px; padding: 5px 12px; }
+.btn-cinza  { background-color: #95a5a6; color: white; }
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background: white;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: #333;
+    color: white;
+}
+
+tr:hover {
+    background-color: #f0f0f0;
+}
+
+.VERDE    { background-color: #c8f7c5; font-weight: bold; color: green; }
+.AMARELO  { background-color: #fef9c3; font-weight: bold; color: #b8860b; }
+.VERMELHO { background-color: #fdd;    font-weight: bold; color: red; }
+
+.formulario {
+    background: white;
+    border: 1px solid #ccc;
+    padding: 20px;
+    max-width: 420px;
+    border-radius: 6px;
+    margin-top: 15px;
+}
+
+.formulario label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.formulario input[type="text"],
+.formulario input[type="number"] {
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 15px;
+}
+
+.linha-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.caixa {
+    background: white;
+    border: 1px solid #ccc;
+    padding: 20px;
+    max-width: 450px;
+    border-radius: 6px;
+}
+
+.caixa p {
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+.nivel-grande {
+    font-size: 22px;
+    font-weight: bold;
+    padding: 10px 16px;
+    border-radius: 6px;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.acao {
+    margin-top: 15px;
+    padding: 12px;
+    border-left: 4px solid #888;
+    background: #f9f9f9;
+    font-size: 15px;
+}
+
+.tela {
+    display: none;
+}
+
+.tela.ativa {
+    display: block;
+}
+
+a {
+    color: #3498db;
+    cursor: pointer;
+}
